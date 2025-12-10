@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali - Video Editor, Motion Designer, Graphic Designer & On-Camera Talent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #ffffff;
+            --secondary-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b7280;
+            --accent-blue: #0066cc;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f97316;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --border-color: #e5e7eb;
+            --spacing-xs: 0.75rem;
+            --spacing-sm: 1.25rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 5rem;
+            --border-radius: 1rem;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 102, 204, 0.08) 0%, transparent 60%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.5; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: var(--spacing-xs);
+            background: linear-gradient(135deg, #1a1a1a 0%, #0066cc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+
+        .cta-btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .cta-btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 102, 204, 0.3);
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .cta-btn-secondary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(0, 102, 204, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Section */
+        section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .section-header {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-blue);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+        }
+
+        /* Showreel Section */
+        .showreel-section {
+            background: var(--secondary-bg);
+        }
+
+        .showreel-header {
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .rating-stars {
+            color: var(--accent-orange);
+            font-size: 1.25rem;
+        }
+
+        .rating-text {
+            font-weight: 600;
+            color: var(--accent-orange);
+        }
+
+        .showreel-subtitle {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .showreel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .showreel-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .showreel-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .showreel-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: 0 25px 50px rgba(0, 102, 204, 0.15);
+        }
+
+        .showreel-card:hover::after {
+            opacity: 1;
+        }
+
+        .showreel-thumbnail {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--thumbnail-color-1);
+            display: block;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .showreel-iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .showreel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .showreel-card:hover .showreel-overlay {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .play-icon-large {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .showreel-card:hover .play-icon-large {
+            transform: scale(1.1);
+        }
+
+        .showreel-card:nth-child(1) .showreel-thumbnail {
+            background: linear-gradient(135deg, #4d9fff, #a855f7);
+        }
+
+        .showreel-card:nth-child(2) .showreel-thumbnail {
+            background: linear-gradient(135deg, #a855f7, #fb923c);
+        }
+
+        .showreel-card:nth-child(3) .showreel-thumbnail {
+            background: linear-gradient(135deg, #fb923c, #f87171);
+        }
+
+        .showreel-info {
+            padding: var(--spacing-sm);
+        }
+
+        .showreel-badge {
+            display: inline-block;
+            background: rgba(77, 159, 255, 0.15);
+            color: var(--accent-blue);
+            padding: 0.35rem 0.85rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(77, 159, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .showreel-badge.badge-upwork {
+            background: rgba(115, 209, 99, 0.1);
+            color: #73D163;
+            border-color: rgba(115, 209, 99, 0.3);
+        }
+
+        .showreel-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .showreel-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .showreel-stats-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .stat-pill svg {
+            width: 14px;
+            height: 14px;
+            stroke-width: 2;
+        }
+
+        .stat-pill.highlight {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--accent-green);
+        }
+
+        .stat-pill:hover {
+            background: rgba(0, 102, 204, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: var(--primary-bg);
+        }
+
+        .skills-intro {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .skills-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skills-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .skill-stat {
+            text-align: center;
+        }
+
+        .skill-stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .skill-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--skill-color);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            transform: scaleX(1);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--skill-color), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--skill-color);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1.05);
+            height: 4px;
+        }
+
+        .skill-card:hover::after {
+            opacity: 0.03;
+        }
+
+        .skill-card:nth-child(1) { --skill-color: #4ade80; }
+        .skill-card:nth-child(2) { --skill-color: #fb923c; }
+        .skill-card:nth-child(3) { --skill-color: #0066cc; }
+        .skill-card:nth-child(4) { --skill-color: #f87171; }
+        .skill-card:nth-child(5) { --skill-color: #a855f7; }
+        .skill-card:nth-child(6) { --skill-color: #10b981; }
+        .skill-card:nth-child(7) { --skill-color: #f97316; }
+        .skill-card:nth-child(8) { --skill-color: #8b5cf6; }
+        .skill-card:nth-child(9) { --skill-color: #0066cc; }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--skill-color);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.5rem;
+        }
+
+        .skill-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--service-color);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            transform: scaleX(1);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--service-color), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--service-color);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1.05);
+            height: 4px;
+        }
+
+        .service-card:hover::after {
+            opacity: 0.03;
+        }
+
+        .service-card:nth-child(1) { --service-color: var(--accent-blue); }
+        .service-card:nth-child(2) { --service-color: var(--accent-purple); }
+        .service-card:nth-child(3) { --service-color: var(--accent-orange); }
+        .service-card:nth-child(4) { --service-color: var(--accent-green); }
+        .service-card:nth-child(5) { --service-color: #f97316; }
+        .service-card:nth-child(6) { --service-color: #ef4444; }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--service-color);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.5rem;
+        }
+
+        .service-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-features li {
+            padding: 0.4rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '→';
+            color: var(--service-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-bg);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .footer-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #0052a3;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: var(--spacing-md);
+            }
+
+            .skills-stats {
+                gap: var(--spacing-md);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .showreel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fiverr-header {
+                flex-direction: column;
+            }
+
+            .fiverr-rating {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .showreel-grid {
+                gap: var(--spacing-sm);
+            }
+
+            .showreel-card {
+                min-width: unset;
+            }
+
+            .showreel-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.75rem;
+            }
+
+            .showreel-title {
+                font-size: 1.1rem;
+            }
+
+            .showreel-description {
+                font-size: 0.9rem;
+            }
+
+            .stat-pill {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.75rem;
+            }
+
+            .play-icon-large {
+                width: 60px;
+                height: 60px;
+                font-size: 1.75rem;
+            }
+
+            .fiverr-card {
+                padding: var(--spacing-md);
+            }
+
+            .fiverr-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+
+            .fiverr-name {
+                font-size: 1.25rem;
+            }
+
+            .rating-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3d8fff;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--secondary-bg);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .fiverr-cta {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .fiverr-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fiverr-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .fiverr-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.15);
+            border-color: var(--accent-blue);
+        }
+
+        .fiverr-card:hover::before {
+            opacity: 1;
+        }
+
+        .fiverr-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .fiverr-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .fiverr-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .fiverr-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .fiverr-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .fiverr-username {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .fiverr-rating {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        .rating-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .rating-stars-display {
+            color: #fbbf24;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .fiverr-description {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .fiverr-description p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .fiverr-skills {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skill-tag {
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.2);
+            color: var(--accent-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 102, 204, 0.15);
+            border-color: var(--accent-blue);
+        }
+
+        .fiverr-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.75rem;
+            background: var(--accent-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .fiverr-btn:hover {
+            background: #0052a3;
+            transform: translateX(4px);
+        }
+
+        .fiverr-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .fiverr-btn:hover svg {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Ali</h1>
+            <p class="hero-subtitle">Video Editor, Motion Designer, Graphic Designer & On-Camera Talent</p>
+            <div class="cta-buttons">
+                <a href="https://www.youtube.com/@wajak.mp4" target="_blank" class="cta-btn cta-btn-primary">YouTube Channel</a>
+                <a href="https://drive.google.com/drive/folders/1w_WPkA_rWROxPzsGC2z1ryeRp95LLYs_?usp=sharing" target="_blank" class="cta-btn cta-btn-secondary">Full Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showreel Section -->
+    <section id="showreel" class="showreel-section">
+        <div class="container">
+            <div class="showreel-header fade-in">
+                <div class="rating-badge">
+                    <span class="rating-stars">★★★★★</span>
+                    <span class="rating-text">Featured Work</span>
+                </div>
+                <h2 class="section-title">Video Highlights</h2>
+                <p class="showreel-subtitle">Recent projects showcasing diverse editing styles</p>
+            </div>
+
+            <div class="showreel-grid">
+                <!-- Video 1: The Bean Story Short -->
+                <div class="showreel-card fade-in">
+                    <a href="https://www.youtube.com/shorts/ogVBAuaeOGI" target="_blank" class="showreel-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/ogVBAuaeOGI" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="showreel-iframe">
+                        </iframe>
+                        <div class="showreel-overlay">
+                            <div class="play-icon-large">▶</div>
+                        </div>
+                    </a>
+                    <div class="showreel-info">
+                        <div class="showreel-badge">@thebeanstory</div>
+                        <h3 class="showreel-title">Marketing Short - The Bean Story</h3>
+                        <p class="showreel-description">High-converting Shopify marketing short with optimized captions and hooks.</p>
+                        <div class="showreel-stats-row">
+                            <div class="stat-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                500K views
+                            </div>
+                            <div class="stat-pill highlight">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Top Performing
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2: Skyrim Gaming Commentary -->
+                <div class="showreel-card fade-in">
+                    <a href="https://www.youtube.com/watch?v=7rzXp3Kj99E" target="_blank" class="showreel-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/7rzXp3Kj99E" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="showreel-iframe">
+                        </iframe>
+                        <div class="showreel-overlay">
+                            <div class="play-icon-large">▶</div>
+                        </div>
+                    </a>
+                    <div class="showreel-info">
+                        <div class="showreel-badge">@wajak.mp4</div>
+                        <h3 class="showreel-title">Skyrim Gaming Commentary</h3>
+                        <p class="showreel-description">Gaming video with dynamic editing, color grading, and engaging commentary pacing.</p>
+                        <div class="showreel-stats-row">
+                            <div class="stat-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                4.7K views
+                            </div>
+                            <div class="stat-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                140 likes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3: Postal Video -->
+                <div class="showreel-card fade-in">
+                    <a href="https://www.youtube.com/watch?v=9NCuPks8J5o" target="_blank" class="showreel-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/9NCuPks8J5o" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="showreel-iframe">
+                        </iframe>
+                        <div class="showreel-overlay">
+                            <div class="play-icon-large">▶</div>
+                        </div>
+                    </a>
+                    <div class="showreel-info">
+                        <div class="showreel-badge">@wajak.mp4</div>
+                        <h3 class="showreel-title">Postal - Cinematic Edit</h3>
+                        <p class="showreel-description">Polished edit with professional color grading and smooth transitions.</p>
+                        <div class="showreel-stats-row">
+                            <div class="stat-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                7K views
+                            </div>
+                            <div class="stat-pill">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                300 likes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4: TenZ Motion Graphics Intro (Upwork) -->
+                <div class="showreel-card fade-in">
+                    <a href="https://www.youtube.com/watch?v=K1kR9wrEpqM" target="_blank" class="showreel-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/K1kR9wrEpqM" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="showreel-iframe">
+                        </iframe>
+                        <div class="showreel-overlay">
+                            <div class="play-icon-large">▶</div>
+                        </div>
+                    </a>
+                    <div class="showreel-info">
+                        <div class="showreel-badge badge-upwork">Upwork Client</div>
+                        <h3 class="showreel-title">TenZ Motion Graphics Intro</h3>
+                        <p class="showreel-description">Professional After Effects intro animation featuring clean motion design and dynamic typography.</p>
+                        <div class="showreel-stats-row">
+                            <div class="stat-pill highlight">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Motion Design
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 5: Skyrim Motion Graphics Intro -->
+                <div class="showreel-card fade-in">
+                    <a href="https://www.youtube.com/watch?v=Y1NWFTNFE7M" target="_blank" class="showreel-thumbnail">
+                        <iframe 
+                            src="https://www.youtube.com/embed/Y1NWFTNFE7M" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="showreel-iframe">
+                        </iframe>
+                        <div class="showreel-overlay">
+                            <div class="play-icon-large">▶</div>
+                        </div>
+                    </a>
+                    <div class="showreel-info">
+                        <div class="showreel-badge">@wajak.mp4</div>
+                        <h3 class="showreel-title">Skyrim Intro Animation</h3>
+                        <p class="showreel-description">Custom After Effects intro for YouTube channel featuring cinematic motion graphics and branding.</p>
+                        <div class="showreel-stats-row">
+                            <div class="stat-pill highlight">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Motion Design
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">CLIENT FEEDBACK</div>
+                <h2 class="section-title">Verified Reviews</h2>
+                <p class="section-description">Real feedback from clients on Fiverr</p>
+            </div>
+
+            <div class="fiverr-cta fade-in">
+                <div class="fiverr-card">
+                    <div class="fiverr-header">
+                        <div class="fiverr-profile">
+                            <div class="fiverr-avatar">AO</div>
+                            <div class="fiverr-info">
+                                <h3 class="fiverr-name">Ali Omar</h3>
+                                <p class="fiverr-username">@shakhramoon</p>
+                            </div>
+                        </div>
+                        <div class="fiverr-rating">
+                            <span class="rating-number">5.0</span>
+                            <div class="rating-stars-display">★★★★★</div>
+                            <span class="rating-count">(5 reviews)</span>
+                        </div>
+                    </div>
+                    <div class="fiverr-description">
+                        <p>Programmer, designer and video editor specializing in innovative solutions. Computer science student with a passion for YouTube, video editing and motion graphics.</p>
+                    </div>
+                    <div class="fiverr-skills">
+                        <span class="skill-tag">Video Editing</span>
+                        <span class="skill-tag">Motion Graphics</span>
+                        <span class="skill-tag">After Effects</span>
+                        <span class="skill-tag">Programming</span>
+                    </div>
+                    <a href="https://www.fiverr.com/shakhramoon?source=gig_page" target="_blank" class="fiverr-btn">
+                        <span>View Fiverr Profile</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <div class="container">
+            <div class="skills-intro fade-in">
+                <div class="section-tag">Why Choose Me</div>
+                <h2 class="section-title">Core Skills & Expertise</h2>
+                <p class="skills-subtitle">Specialized editing techniques that elevate your content</p>
+            </div>
+
+            <div class="skills-stats fade-in">
+                <div class="skill-stat">
+                    <div class="skill-stat-number">30+</div>
+                    <div class="skill-stat-label">Projects Completed</div>
+                </div>
+                <div class="skill-stat">
+                    <div class="skill-stat-number">4.8★</div>
+                    <div class="skill-stat-label">Client Rating</div>
+                </div>
+                <div class="skill-stat">
+                    <div class="skill-stat-number">48h</div>
+                    <div class="skill-stat-label">Avg Turnaround</div>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">✂️</div>
+                    <h3 class="skill-title">Precision Cutting</h3>
+                    <p class="skill-description">Expert pacing and timing that keeps viewers engaged from start to finish with seamless transitions.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🎨</div>
+                    <h3 class="skill-title">Color Grading</h3>
+                    <p class="skill-description">Professional color correction and grading that creates cinematic looks and consistent visual style.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🎬</div>
+                    <h3 class="skill-title">Motion Graphics</h3>
+                    <p class="skill-description">Custom animations and motion design using After Effects that bring your brand to life.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🔊</div>
+                    <h3 class="skill-title">Sound Design</h3>
+                    <p class="skill-description">Audio mixing, sound effects, and music selection that enhances the emotional impact.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🎤</div>
+                    <h3 class="skill-title">Voice Over & Commentary</h3>
+                    <p class="skill-description">Professional voice-over work and engaging commentary for gaming videos, explainers, and promotional content.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">📹</div>
+                    <h3 class="skill-title">On-Camera Talent</h3>
+                    <p class="skill-description">Confident presenting and performance in front of the camera for promotional content and brand videos.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">📱</div>
+                    <h3 class="skill-title">Social Media</h3>
+                    <p class="skill-description">Platform-optimized content for Instagram, TikTok, and YouTube with high retention rates.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">💰</div>
+                    <h3 class="skill-title">Conversion Focus</h3>
+                    <p class="skill-description">Marketing-driven editing strategies that improve hook rates and drive sales for e-commerce.</p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🎓</div>
+                    <h3 class="skill-title">Promotional Content</h3>
+                    <p class="skill-description">Featured talent for Monash University Malaysia International Student Services promotional reels advertising student clubs and campus life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">What I Do</div>
+                <h2 class="section-title">Services</h2>
+                <p class="section-description">Specialized video editing and motion design services tailored to elevate your content.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">📐</div>
+                    <h3 class="service-title">Custom MOGRT Animations</h3>
+                    <p class="service-description">Motion graphics templates designed for your brand. Professional, reusable, and optimized for Premiere Pro.</p>
+                    <ul class="service-features">
+                        <li>Brand-specific templates</li>
+                        <li>Easy customization</li>
+                        <li>Fast turnaround</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">⚡</div>
+                    <h3 class="service-title">After Effects Intros</h3>
+                    <p class="service-description">Eye-catching intros that hook viewers from the first second with cinematic animations.</p>
+                    <ul class="service-features">
+                        <li>Cinematic animations</li>
+                        <li>Logo reveals</li>
+                        <li>Dynamic typography</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎞️</div>
+                    <h3 class="service-title">Full Video Editing</h3>
+                    <p class="service-description">Complete end-to-end editing with attention to pacing, storytelling, and visual flow.</p>
+                    <ul class="service-features">
+                        <li>Color grading</li>
+                        <li>Sound design</li>
+                        <li>Professional cuts</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🛒</div>
+                    <h3 class="service-title">Shopify Marketing Shorts</h3>
+                    <p class="service-description">Performance-driven content optimized for conversions with strategic captions and hooks.</p>
+                    <ul class="service-features">
+                        <li>Hook rate optimization</li>
+                        <li>Strategic captions</li>
+                        <li>Conversion-focused</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎨</div>
+                    <h3 class="service-title">Graphic Design</h3>
+                    <p class="service-description">Professional graphic design for branding, social media, and marketing materials.</p>
+                    <ul class="service-features">
+                        <li>Brand identity</li>
+                        <li>Social media graphics</li>
+                        <li>Marketing collateral</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">📺</div>
+                    <h3 class="service-title">YouTube Thumbnails</h3>
+                    <p class="service-description">Click-worthy thumbnails designed to maximize CTR and stand out in search results.</p>
+                    <ul class="service-features">
+                        <li>High CTR designs</li>
+                        <li>Platform-optimized</li>
+                        <li>Eye-catching layouts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Ali. Crafting stories through motion and editing.</p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://www.youtube.com/@wajak.mp4" target="_blank" class="footer-link">YouTube</a> • 
+                    <a href="https://drive.google.com/drive/folders/1w_WPkA_rWROxPzsGC2z1ryeRp95LLYs_?usp=sharing" target="_blank" class="footer-link">Portfolio Drive</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Hero parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < 600) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / 600);
+            }
+        });
+
+    </script>
+</body>
+</html>
